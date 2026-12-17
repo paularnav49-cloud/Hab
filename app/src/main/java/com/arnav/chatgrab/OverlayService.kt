@@ -69,7 +69,7 @@ class OverlayService : Service() {
             setColor(Color.argb(220, 21, 101, 192))
         }
         val label = TextView(this).apply {
-            text = "G"
+            setText("G")
             setTextColor(Color.WHITE)
             textSize = 22f
             gravity = Gravity.CENTER
@@ -111,20 +111,20 @@ class OverlayService : Service() {
             cap.begin()
             toast("Capturing. Scroll the chat now.")
         } else {
-            val text = cap.end()
-            showPanel(text)
+            val captured = cap.end()
+            showPanel(captured)
         }
     }
 
-    private fun showPanel(text: String) {
+    private fun showPanel(captured: String) {
         removePanel()
         val edit = EditText(this).apply {
-            setText(text)
+            setText(captured)
             minLines = 6
             gravity = Gravity.TOP
         }
         val copy = Button(this).apply {
-            text = "Copy all"
+            setText("Copy all")
             setOnClickListener {
                 val cm = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("chat", edit.text.toString()))
@@ -132,17 +132,18 @@ class OverlayService : Service() {
             }
         }
         val close = Button(this).apply {
-            text = "Close"
+            setText("Close")
             setOnClickListener { removePanel() }
         }
         panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.argb(245, 255, 255, 255))
             setPadding(32, 32, 32, 32)
-            addView(TextView(this@OverlayService).apply {
-                text = "Captured chat transcript"
+            val heading = TextView(this@OverlayService).apply {
+                setText("Captured chat transcript")
                 textSize = 16f
-            })
+            }
+            addView(heading)
             addView(edit, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
             addView(LinearLayout(this@OverlayService).apply {
